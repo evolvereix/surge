@@ -1,0 +1,8 @@
+#!name=External: Ponte Mode
+#!desc=Private home network
+#!category=External
+#!arguments=device:MBP
+#!arguments-desc=device: Ponte device name of the Mac in 192.168.30.0/24
+
+[Rule]
+IP-CIDR,192.168.30.0/24,DEVICE:{{{device}}},no-resolve
