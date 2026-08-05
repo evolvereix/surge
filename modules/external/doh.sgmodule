@@ -1,0 +1,6 @@
+#!name=External: DNS over HTTPS
+#!desc=Encrypted DNS resolution via DoH
+#!category=External
+
+[General]
+encrypted-dns-server = https://223.5.5.5/dns-query, https://doh.360.cn/dns-query
