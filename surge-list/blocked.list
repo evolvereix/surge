@@ -9,6 +9,8 @@ DOMAIN-KEYWORD,github
 DOMAIN-SUFFIX,fb.me
 DOMAIN-SUFFIX,fbcdn.net
 DOMAIN-KEYWORD,twitter
+DOMAIN-SUFFIX,x.com
+DOMAIN-SUFFIX,t.co
 DOMAIN-KEYWORD,instagram
 DOMAIN-KEYWORD,dropbox
 DOMAIN-SUFFIX,twimg.com
@@ -20,9 +22,6 @@ DOMAIN-KEYWORD,whatsapp
 DOMAIN-SUFFIX,letsencrypt.org
 DOMAIN-SUFFIX,android.com
 DOMAIN-SUFFIX,ytimg.com
-DOMAIN-SUFFIX,githubusercontent.com
-
-DOMAIN-SUFFIX,googleapis.com
 DOMAIN-SUFFIX,bing.com
 DOMAIN-SUFFIX,medium.com
 DOMAIN-SUFFIX,cloudflare.com
