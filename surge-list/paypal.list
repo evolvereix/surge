@@ -1,5 +1,3 @@
 # PayPal
 USER-AGENT,PayPal*
 DOMAIN-KEYWORD,paypal
-DOMAIN-SUFFIX,paypal-mktg.com
-DOMAIN-SUFFIX,paypalobjects.com

@@ -1,34 +1,60 @@
-# OpenAI
-DOMAIN-SUFFIX,ai.com
-DOMAIN-SUFFIX,chatgpt.com
+# Third-Party Services
 DOMAIN-SUFFIX,auth0.com
+DOMAIN,cdn.workos.com
+DOMAIN,forwarder.workos.com
+DOMAIN,frontend-apps-multi-region.workos.com
+DOMAIN,setup.workos.com
+DOMAIN,images.workoscdn.com
+DOMAIN,workos.imgix.net
+DOMAIN-SUFFIX,stripe.com
 DOMAIN-SUFFIX,challenges.cloudflare.com
 DOMAIN-SUFFIX,client-api.arkoselabs.com
-DOMAIN-SUFFIX,events.statsigapi.net
-DOMAIN-SUFFIX,featuregates.org
+DOMAIN-SUFFIX,hcaptcha.com
+DOMAIN,cdn.sift.com
+DOMAIN-SUFFIX,siftscience.com
+DOMAIN-SUFFIX,withpersona.com
+DOMAIN-SUFFIX,yoti.com
 DOMAIN-SUFFIX,identrust.com
+DOMAIN-SUFFIX,statsigapi.net
+DOMAIN-SUFFIX,featuregates.org
+DOMAIN-SUFFIX,sentry.io
+DOMAIN-SUFFIX,usefathom.com
 DOMAIN-SUFFIX,intercom.io
 DOMAIN-SUFFIX,intercomcdn.com
-DOMAIN-SUFFIX,poe.com
-DOMAIN-SUFFIX,sentry.io
-DOMAIN-SUFFIX,stripe.com
-DOMAIN-KEYWORD,openai
-DOMAIN-SUFFIX,openai.com
-DOMAIN-SUFFIX,oaistatic.com
-DOMAIN-SUFFIX,oaiusercontent.com
-DOMAIN-KEYWORD,chatgpt
+DOMAIN-SUFFIX,intercomassets.com
+DOMAIN-SUFFIX,intercom-messenger.com
 
-# JetBrains AI
-DOMAIN-SUFFIX,grazie.ai
+# OpenAI
+DOMAIN-KEYWORD,openai
+DOMAIN-KEYWORD,chatgpt
+DOMAIN-SUFFIX,ai.com
+DOMAIN-SUFFIX,oaistatic.com
+DOMAIN-SUFFIX,oaistatsig.com
+DOMAIN-SUFFIX,oaiusercontent.com
 
 # Claude
 DOMAIN-KEYWORD,claude
 DOMAIN-SUFFIX,anthropic.com
-DOMAIN-SUFFIX,claude.ai
+DOMAIN-SUFFIX,ant.dev
+DOMAIN-SUFFIX,anthropic.team
+DOMAIN-SUFFIX,antspace.dev
+DOMAIN-SUFFIX,clau.de
+DOMAIN,servd-anthropic-website.b-cdn.net
+IP-CIDR,160.79.104.0/23,no-resolve
+IP-CIDR,153.61.224.0/22,no-resolve
+IP-CIDR6,2607:6bc0::/48,no-resolve
+
+# Poe
+DOMAIN-SUFFIX,poe.com
+
+# JetBrains AI
+DOMAIN-SUFFIX,grazie.ai
+DOMAIN,api.jetbrains.ai
+DOMAIN,api.jetbrains.cloud
+DOMAIN,api.app.prod.grazie.aws.intellij.net
 
 # GitHub Copilot
 DOMAIN-SUFFIX,githubcopilot.com
-DOMAIN-SUFFIX,api.githubcopilot.com
 DOMAIN-SUFFIX,copilot-proxy.githubusercontent.com
 DOMAIN-SUFFIX,copilot-telemetry.githubusercontent.com
 DOMAIN-SUFFIX,copilot.microsoft.com
@@ -36,9 +62,12 @@ DOMAIN-SUFFIX,copilot.microsoft.com
 # Perplexity
 DOMAIN-SUFFIX,perplexity.ai
 DOMAIN-SUFFIX,pplx.ai
+DOMAIN-SUFFIX,pplx.app
 DOMAIN-SUFFIX,perplexitycdn.com
 
 # Google Gemini
+DOMAIN,aistudio.google.com
+DOMAIN,generativelanguage.googleapis.com
 DOMAIN-SUFFIX,gemini.google.com
 DOMAIN-SUFFIX,ai.google.dev
 DOMAIN-SUFFIX,makersuite.google.com
@@ -48,8 +77,8 @@ DOMAIN-SUFFIX,bard.google.com
 DOMAIN-SUFFIX,mistral.ai
 
 # xAI / Grok
+DOMAIN-KEYWORD,grok
 DOMAIN-SUFFIX,x.ai
-DOMAIN-SUFFIX,grok.com
 
 # OpenRouter
 DOMAIN-SUFFIX,openrouter.ai
@@ -62,9 +91,11 @@ DOMAIN-SUFFIX,cohere.com
 # Hugging Face
 DOMAIN-SUFFIX,huggingface.co
 DOMAIN-SUFFIX,hf.space
+DOMAIN-SUFFIX,hf.co
 
 # Replicate
 DOMAIN-SUFFIX,replicate.com
+DOMAIN-SUFFIX,replicate.delivery
 
 # Midjourney
 DOMAIN-SUFFIX,midjourney.com
