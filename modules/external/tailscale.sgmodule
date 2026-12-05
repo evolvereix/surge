@@ -1,0 +1,12 @@
+#!name=External: Tailscale
+#!desc=Use real IPs and direct routing for Tailscale control plane and DERP
+#!system=mac
+#!category=External
+
+[General]
+always-real-ip = %APPEND% *.tailscale.com, *.tailscale.io, *.letsencrypt.org
+
+[Rule]
+DOMAIN-SUFFIX,tailscale.com,DIRECT,extended-matching
+DOMAIN-SUFFIX,tailscale.io,DIRECT,extended-matching
+DOMAIN-SUFFIX,letsencrypt.org,DIRECT,extended-matching

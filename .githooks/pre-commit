@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""Reject a commit that stages literal credentials or proxy server IPs in Surge profiles.
+
+Enable once per clone:  git config core.hooksPath .githooks
+Credential values must be ${...} placeholders. Findings print path, line and key, never the value.
+"""
+import ipaddress
+import re
+import subprocess
+import sys
+
+SUFFIXES = (".conf", ".ini", ".dconf", ".sgmodule")
+CRED = re.compile(r"(?i)(?:^|[\s,])((?:[\w-]*-)?(?:password|passwd|psk|uuid|secret|token|username))\s*=\s*([^,\s]+)")
+API = re.compile(r"(?i)^\s*(external-controller-access|http-api)\s*=\s*([^@\s]*)@")
+PROXY = re.compile(r"^\s*[^=#;]+?\s*=\s*[\w-]+\s*,\s*([^,\s]+)\s*,")
+SECTION = re.compile(r"^\s*\[(.+?)\]\s*$")
+
+
+def is_ip(value):
+    try:
+        ipaddress.ip_address(value.strip("[]"))
+        return True
+    except ValueError:
+        return False
+
+
+def check(path, text):
+    findings, section = [], ""
+    for number, line in enumerate(text.splitlines(), 1):
+        m = SECTION.match(line)
+        if m:
+            section = m.group(1).strip().lower()
+            continue
+        if line.lstrip().startswith(("#", ";", "//")):
+            continue
+        for m in CRED.finditer(line):
+            if not m.group(2).startswith("${"):
+                findings.append((path, number, m.group(1)))
+        m = API.match(line)
+        if m and not m.group(2).startswith("${"):
+            findings.append((path, number, m.group(1)))
+        if section == "proxy":
+            m = PROXY.match(line)
+            if m and is_ip(m.group(1)):
+                findings.append((path, number, "proxy server address"))
+    return findings
+
+
+def staged_files():
+    out = subprocess.run(["git", "diff", "--cached", "--name-only", "--diff-filter=ACMR", "-z"],
+                         capture_output=True, check=True).stdout.decode()
+    return [p for p in out.split("\0") if p.endswith(SUFFIXES)]
+
+
+def main(paths):
+    findings = []
+    for path in paths or staged_files():
+        if paths:
+            text = open(path, encoding="utf-8", errors="replace").read()
+        else:
+            text = subprocess.run(["git", "show", f":{path}"], capture_output=True, check=True).stdout.decode(errors="replace")
+        findings += check(path, text)
+    for path, number, key in findings:
+        print(f"{path}:{number}: literal {key}; use a ${{...}} placeholder", file=sys.stderr)
+    if findings:
+        print(f"pre-commit: {len(findings)} finding(s); commit rejected", file=sys.stderr)
+    return 1 if findings else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
